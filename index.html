@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hover Card Effect</title>
+    <style>
+        /* إعدادات عامة لتوسيط الكارت في منتصف الشاشة */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1e1e24; /* خلفية داكنة لتبرز ألوان الكارت */
+            font-family: sans-serif;
+        }
+
+        /* تصميم الكارت الرئيسي */
+        .card {
+            width: 190px;
+            height: 254px;
+            background: rgb(103, 225, 255);
+            transition: all 0.4s ease-in-out;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.4);
+            font-size: 30px;
+            font-weight: 900;
+            overflow: hidden; /* يمنع خروج المحتوى أثناء التأثير الحركي */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* تأثير الـ Hover على الكارت */
+        .card:hover {
+            border-radius: 15px;
+            cursor: pointer;
+            transform: scale(1.1); /* تم تقليله قليلاً ليكون التأثير ناعماً */
+            box-shadow: 0px 0px 20px 8px rgba(0, 0, 0, 0.5);
+            background: rgb(103, 151, 255);
+        }
+
+        /* المحتوى الأول (الظاهر افتراضياً) */
+        .first-content {
+            height: 100%;
+            width: 100%;
+            transition: all 0.4s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+        }
+
+        /* اختفاء المحتوى الأول عند الـ Hover */
+        .card:hover .first-content {
+            height: 0px;
+            opacity: 0;
+        }
+
+        /* المحتوى الثاني (الذي يظهر عند الـ Hover) */
+        .second-content {
+            height: 0%;
+            width: 100%;
+            opacity: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease-in-out;
+            font-size: 0px;
+            transform: rotate(90deg) scale(-1);
+        }
+
+        /* ظهور وتعديل دوران المحتوى الثاني عند الـ Hover */
+        .card:hover .second-content {
+            opacity: 1;
+            height: 100%;
+            font-size: 1.8rem;
+            transform: rotate(0deg) scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="first-content">
+            <span> To Eyad</span>
+        </div>
+        <div class="second-content">
+            <span> I Love You My Friend</span>
+        </div>
+    </div>
+
+</body>
+</html>
